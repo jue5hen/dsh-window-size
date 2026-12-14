@@ -7,7 +7,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-window-size?logo=npm&color=CB3837)](https://www.npmjs.com/package/dsh-window-size)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![validate](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml)
-![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.5-4B6EF5.svg)
+![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2-4B6EF5.svg)
 
 ![窗口大小设置面板](docs/screenshot.png?v=1.1.0)
 
@@ -26,7 +26,7 @@ DSH 桌面版每次启动固定为 **1280×820**，不会记住你调整过的�
 
 ## 安装
 
-前置条件：DSH 桌面版（Electron 壳），运行时满足 `engines.dsh` 要求（`^0.2.1-rc.5`，已在 0.2.1-rc.5 上实测）。运行时版本不满足时，宿主会在 pnpm 之前就拒绝安装，并给出兼容性豁免入口。
+前置条件：DSH 桌面版（Electron 壳）0.3.0-rc.2 及以上，运行时满足 `engines.dsh` 要求（`^0.3.0-rc.2`）。仍在使用 0.2.x 的用户请安装 1.1.0（`dsh-window-size@1.1.0`）。运行时版本不满足时，宿主会在 pnpm 之前就拒绝安装，并给出兼容性豁免入口。
 
 ### 从 npm 安装（推荐）
 
@@ -35,7 +35,7 @@ DSH 桌面版每次启动固定为 **1280×820**，不会记住你调整过的�
 1. 在 DSH 会话里安装（省略版本号即取最新发布版）：
 
    ```text
-   plugin_manager install_bundle dsh-window-size@1.1.0
+   plugin_manager install_bundle dsh-window-size@1.2.0
    ```
 
 2. **完全退出并重启** DSH（包括托盘里的进程）。首次安装或升级后，必须重启才能加载新的 Client 模块。
@@ -111,7 +111,9 @@ Host 注入脚本 + Client 设置页，对应用影响最小：
 
 ## 兼容性
 
-- **已验证**：Windows 11、DSH 0.2.1-rc.5、Electron 44.7.0（Chrome 152），屏幕可用区 1920×1032。
+- **1.2.0 适配**：已按 DSH 0.3.0-rc.2 的官方升级指南与发行包源码逐项核对插件用到的接口（`webserver/index-inject`、桌面桥协议 1、`settings.section`、locale 服务、React 19 模块表、Loader 入口校验、主题变量），全部兼容；真机运行验证待补（上一轮实测环境为 Windows 11、DSH 0.2.1-rc.5、Electron 44.7.0）。
+- **历史实测**：Windows 11、DSH 0.2.1-rc.5、Electron 44.7.0（Chrome 152），屏幕可用区 1920×1032（1.1.0）。
+- **0.2.x 宿主**：本版本会被 `engines.dsh` 拒绝，请使用 1.1.0。
 - **macOS / Linux 桌面版**：使用同一套 Electron 与 DOM API，理论上可用，但尚未实测。
 - **Web 版**（浏览器打开 DSH）：插件会加载，但面板只读并提示仅桌面版可用。
 - 不依赖其他插件，也不修改 DSH 安装目录。
@@ -170,13 +172,13 @@ npm run validate
 发布新版本：把 `package.json` 与 `CHANGELOG.md` 的版本改成同一个号，提交后推标签：
 
 ```bash
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 ## 版本
 
-见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **1.1.0**。
+见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **1.2.0**。
 
 ## 许可证
 

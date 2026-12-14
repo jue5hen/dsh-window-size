@@ -7,7 +7,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-window-size?logo=npm&color=CB3837)](https://www.npmjs.com/package/dsh-window-size)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![validate](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml)
-![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.5-4B6EF5.svg)
+![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2-4B6EF5.svg)
 
 ![Window size settings page](docs/screenshot.png?v=1.1.0)
 
@@ -26,7 +26,7 @@ DSH Desktop always starts at **1280×820** and does not remember a resized windo
 
 ## Install
 
-Requires DSH Desktop (Electron shell) on a runtime that satisfies `engines.dsh` (`^0.2.1-rc.5`, verified on 0.2.1-rc.5). When the runtime is too old the host rejects the install before pnpm runs and points at the compatibility override.
+Requires DSH Desktop (Electron shell) 0.3.0-rc.2 or later, on a runtime that satisfies `engines.dsh` (`^0.3.0-rc.2`). On DSH 0.2.x, install 1.1.0 instead (`dsh-window-size@1.1.0`). When the runtime version does not match, the host rejects the install before pnpm runs and points at the compatibility override.
 
 ### From npm (recommended)
 
@@ -35,7 +35,7 @@ The plugin is published on [npm](https://www.npmjs.com/package/dsh-window-size),
 1. Install it from a DSH session (omit the version to take the latest release):
 
    ```text
-   plugin_manager install_bundle dsh-window-size@1.1.0
+   plugin_manager install_bundle dsh-window-size@1.2.0
    ```
 
 2. **Quit and restart** DSH completely (including the tray process). A restart is required after the first install or any upgrade so the new Client module is loaded.
@@ -110,7 +110,9 @@ Host injector + Client settings page, with minimal impact:
 
 ## Compatibility
 
-- **Verified**: Windows 11, DSH 0.2.1-rc.5, Electron 44.7.0 (Chrome 152), 1920×1032 available screen area.
+- **1.2.0 adaptation**: every surface this plugin uses was checked against the official DSH 0.3.0-rc.2 upgrade guides and published package sources (`webserver/index-inject`, desktop bridge protocol 1, `settings.section`, the locale service, the React 19 module table, Loader entry validation, theme variables) — all compatible; on-device verification is still pending (the last hands-on run was Windows 11, DSH 0.2.1-rc.5, Electron 44.7.0).
+- **Previously verified**: Windows 11, DSH 0.2.1-rc.5, Electron 44.7.0 (Chrome 152), 1920×1032 available screen area (1.1.0).
+- **DSH 0.2.x hosts**: this release is rejected by `engines.dsh`; use 1.1.0.
 - **macOS / Linux desktop**: same Electron and DOM APIs; expected to work but not yet tested.
 - **Web build**: the plugin loads, but the panel is read-only and explains that the desktop app is required.
 - No dependency on other plugins and no changes to the DSH installation.
@@ -169,13 +171,13 @@ npm run validate
 To release: set `package.json` and `CHANGELOG.md` to the same version, commit, then push the tag:
 
 ```bash
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 ## Version
 
-See [CHANGELOG.md](CHANGELOG.md). Current version: **1.1.0**.
+See [CHANGELOG.md](CHANGELOG.md). Current version: **1.2.0**.
 
 ## License
 

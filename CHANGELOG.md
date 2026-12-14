@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 — 2026-12-14
+
+适配 DeepSeek Harness 0.3.0-rc.2。
+
+- `engines.dsh` 从 `^0.2.1-rc.5` 改为 `^0.3.0-rc.2`：0.2.x 宿主将拒绝安装本版本（旧版 1.1.0 仍适用于 0.2.x），0.3.0-rc.2 起的宿主可正常安装。
+- 按 0.3.0 系列官方升级指南逐项核对插件用到的全部接口，均保持兼容，运行时代码无需改动：
+  - `webserver/index-inject` 事件与 `{ kind: "script", placement: "body", text }` 注入行在 0.3.0-rc.2 中原样保留（新增的 `peer` 参数不影响现有订阅）；
+  - 桌面桥 `dshDesktop.protocolVersion` 仍为 `1`；壳仍以 1280×820 创建窗口（Electron ^44.11.5，同主版本），`resizeTo`/`moveTo` 序列与边框兜底逻辑继续适用；
+  - Client 侧 `window.__ModuleLoader__.load` 惰性 CJS 工厂、`inject: ["slots", "locale"]`、`ctx.locale.register/bind`、`settings.section`（id/order/label/locale）契约不变；0.3.0 中设置页会同时出现在「设置」与「插件」页，插件无需改动；
+  - React 19：本插件从宿主模块表取 React（不内嵌副本），且未使用 React 19 移除的 API（`defaultProps`/`propTypes`/string refs/`findDOMNode` 等），面板代码直接兼容；
+  - Cordis Loader 入口校验：`cordis.patch.yml` 仅含 `id`/`name` 字符串字段，满足新校验规则；
+  - 面板使用的 9 个 `--dsw-alias-*` 主题变量在 0.3.0-rc.2 的 ui-primitives 中全部存在。
+- README 中英双语同步更新版本要求、安装示例与兼容性说明。
+
 ## 1.1.0 — 2026-11-05
 
 新增启动模式与位置记忆。
