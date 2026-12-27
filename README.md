@@ -7,13 +7,13 @@
 [![npm](https://img.shields.io/npm/v/dsh-window-size?logo=npm&color=CB3837)](https://www.npmjs.com/package/dsh-window-size)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![validate](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml)
-![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2-4B6EF5.svg)
+![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2_%E2%86%92_0.4.x-4B6EF5.svg)
 
 ![窗口大小设置面板](docs/screenshot.png?v=1.1.0)
 
 DeepSeek Harness 桌面版默认每次以 **1280×820** 启动，不会记得你调整过的窗口大小和位置。这个插件在设置页提供启动方式、尺寸、位置和预设；页面启动时自动套用保存的值，下次打开就是你要的样子。
 
-> 适用版本：DSH 桌面版 **0.3.0-rc.2 及以上**（`engines.dsh: ^0.3.0-rc.2`）。0.2.x 用户请安装 [1.1.0](https://www.npmjs.com/package/dsh-window-size/v/1.1.0)。
+> 适用版本：DSH 桌面版 **0.3.0-rc.2 ~ 0.4.x**（`engines.dsh: >=0.3.0-rc.2 <0.5.0-0`，含 0.3 / 0.4 的全部 rc 与正式版）。**不想升级 DSH 的用户**：0.2.x 请继续用 [1.1.0](https://www.npmjs.com/package/dsh-window-size/v/1.1.0)；0.3.0-rc.2 ~ 0.3.x 可继续用 [1.2.0](https://www.npmjs.com/package/dsh-window-size/v/1.2.0)，也可升级到本版。详见[版本选择](#版本选择)。
 
 ## 功能
 
@@ -28,7 +28,7 @@ DeepSeek Harness 桌面版默认每次以 **1280×820** 启动，不会记得你
 
 ## 安装
 
-前置条件：DSH 桌面版（Electron 壳）0.3.0-rc.2 及以上，运行时满足 `engines.dsh` 要求（`^0.3.0-rc.2`）。仍在使用 0.2.x 的用户请安装 1.1.0（`dsh-window-size@1.1.0`）。运行时版本不满足时，宿主会在 pnpm 之前就拒绝安装，并给出兼容性豁免入口。
+前置条件：DSH 桌面版（Electron 壳）0.3.0-rc.2 ~ 0.4.x，运行时满足 `engines.dsh` 要求（`>=0.3.0-rc.2 <0.5.0-0`）。仍在使用 0.2.x 的用户请安装 1.1.0（`dsh-window-size@1.1.0`）。运行时版本不满足时，宿主会在 pnpm 之前就拒绝安装，并给出兼容性豁免入口。
 
 ### 从 npm 安装（推荐）
 
@@ -37,7 +37,7 @@ DeepSeek Harness 桌面版默认每次以 **1280×820** 启动，不会记得你
 1. 在 DSH 会话里安装（省略版本号即取最新发布版）：
 
    ```text
-   plugin_manager install_bundle dsh-window-size@1.2.0
+   plugin_manager install_bundle dsh-window-size@1.3.0
    ```
 
 2. **完全退出并重启** DSH（包括托盘里的进程）。首次安装或升级后，必须重启才能加载新的 Client 模块。
@@ -72,7 +72,7 @@ dsh plugin add dsh-window-size            # 默认档案，可加 --profile <nam
 
 ## 使用
 
-1. 重启后打开 **左下角账号菜单 → 设置 → 窗口大小**（DSH 0.3 的 **插件 → 窗口大小 → 配置** 也能进入）。
+1. 重启后打开 **左下角账号菜单 → 设置 → 窗口大小**（DSH 0.3 / 0.4 的 **插件 → 窗口大小 → 配置** 也能进入）。
 2. 在「启动方式」里选 **固定大小** 或 **记忆模式**：
    - 固定大小：选一个预设或输入宽高，点 **保存并应用**；
    - 记忆模式：下次启动自动沿用上次关闭时的大小，无需再保存尺寸。
@@ -84,16 +84,34 @@ dsh plugin add dsh-window-size            # 默认档案，可加 --profile <nam
 
 | 环境 | 状态 |
 | --- | --- |
-| Windows 11 + DSH 0.3.0-rc.2（Electron 44.11.5，可用区 1920×1032） | **1.2.0 真机实测通过**（2026-12-15）：设置页与插件页入口、Host 注入、固定/记忆模式、位置记忆、托盘关闭、冷重启、输入校验、自定义预设、恢复默认 |
+| Windows 11 + DSH 0.4.0-rc.1（Electron 44.11.5，可用区 1920×1032） | **1.3.0 真机实测通过**（2026-12-27）：设置页与插件页入口、Host 注入、固定/记忆模式、位置记忆、托盘关闭、冷重启、输入校验、自定义预设、恢复默认 |
+| Windows 11 + DSH 0.3.0-rc.2（Electron 44.11.5） | 1.2.0 真机实测通过（2026-12-15）；1.3.0 运行时代码与 1.2.0 完全一致 |
 | Windows 11 + DSH 0.2.1-rc.5（Electron 44.7.0） | 1.1.0 真机实测通过 |
-| DSH 0.2.x | 1.2.0 会被 `engines.dsh` 拒绝，请使用 1.1.0 |
+| DSH 0.2.x | 1.2.0 / 1.3.0 会被 `engines.dsh` 拒绝，请使用 1.1.0 |
+| DSH 0.5.0 起（含 alpha / rc） | 1.3.0 会被 `engines.dsh` 拒绝；契约未核对前不放行，届时发布适配版 |
 | macOS / Linux 桌面版 | 使用同一套 Electron 与 DOM API，理论上可用，尚未实测 |
 | Web 版（浏览器打开 DSH） | 插件会加载，但面板只读并提示仅桌面版可用 |
 
-- 1.2.0 的适配方式：仅更新 `engines.dsh` 与文档，运行时代码与 1.1.0 一致；已按 DSH 0.3.0-rc.2 的升级指南逐项核对 `webserver/index-inject`、桌面桥协议 1、`settings.section`、locale 服务、React 19 模块表、Loader 入口校验和主题变量。
+- 1.3.0 的适配方式：仅更新 `engines.dsh` 与文档，运行时代码与 1.1.0 / 1.2.0 一致。已按 0.4.0-rc.1 随附升级指南逐条核对 0.3.0-rc.2 → 0.4.0-rc.1 的全部 57 项变更（`webserver/index-inject`、桌面桥协议 1、`settings.section`、locale 服务、模块加载器、Loader 入口校验、主题变量、Cordis 服务键 / 事件选项 / 定时器迁移），插件用到的接口无一被破坏；0.3.0-rc.5（当前 npm latest）的相关包也已逐一核对。
+- 0.4 桌面壳把注入表改为启动时一次性收集、页面异步执行；插件「订阅事件推一行」的写法对两种机制都兼容，因此无需改动。
 - 不依赖其他插件，也不修改 DSH 安装目录。
 - 多显示器：位置与尺寸上限按窗口当前所在屏幕（启动时通常为主屏）计算；保存在副屏的位置可能回退居中。
 - 已知限制：冷启动非常早期的第一帧仍可能短暂显示应用默认尺寸（壳在页面 `load` 时就把窗口显示出来），要彻底消除需要改 Electron 壳本身。
+
+## 版本选择
+
+**不想升级 DSH？按你现在的 DSH 版本选插件即可，各版本都保留在 npm 上：**
+
+| 你的 DSH 桌面版 | 推荐插件版本 | 安装命令 |
+| --- | --- | --- |
+| 0.4.x（含 0.4.0-alpha / rc，如 0.4.0-rc.1） | **1.3.0**（latest） | `plugin_manager install_bundle dsh-window-size@1.3.0` |
+| 0.3.0-rc.2 ~ 0.3.x（如 0.3.0-rc.5） | **1.3.0**；不想动插件可继续用 1.2.0 | `plugin_manager install_bundle dsh-window-size@1.2.0` |
+| 0.2.x（如 0.2.1-rc.5 ~ 0.2.9） | **1.1.0**（1.2.0 起会被宿主拒绝） | `plugin_manager install_bundle dsh-window-size@1.1.0` |
+| 0.1.x | 无适配版本 | — |
+
+- 三个版本的运行时行为一致（1.1.0 起功能相同），差别只在 `engines.dsh` 声明的兼容范围；留在旧版不会少任何功能。
+- 宿主按 `engines.dsh` 在安装前校验：版本不匹配会直接拒绝并提示，不会装上一个跑不起来的插件。
+- 0.5.0 起（含预发布）暂被 1.3.0 拒绝：升级指南核对完成前不放行，届时发布新适配版。
 
 ## 常见问题
 
@@ -174,13 +192,13 @@ npm run validate
 发布新版本：把 `package.json` 与 `CHANGELOG.md` 的版本改成同一个号，提交后推标签：
 
 ```bash
-git tag v1.2.0
-git push origin v1.2.0
+git tag v1.3.0
+git push origin v1.3.0
 ```
 
 ## 版本
 
-见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **1.2.0**。
+见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **1.3.0**。
 
 ## 许可证
 

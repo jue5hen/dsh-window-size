@@ -7,13 +7,13 @@
 [![npm](https://img.shields.io/npm/v/dsh-window-size?logo=npm&color=CB3837)](https://www.npmjs.com/package/dsh-window-size)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![validate](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/jue5hen/dsh-window-size/actions/workflows/validate.yml)
-![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2-4B6EF5.svg)
+![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2_%E2%86%92_0.4.x-4B6EF5.svg)
 
 ![Window size settings page](docs/screenshot.png?v=1.1.0)
 
 DeepSeek Harness Desktop starts at **1280×820** every time and does not remember a window you resized or moved. This plugin adds startup modes, size, position memory, and presets to the settings page; the saved values are applied during page startup so the next launch opens the way you want.
 
-> Requirements: DSH Desktop **0.3.0-rc.2 or later** (`engines.dsh: ^0.3.0-rc.2`). On DSH 0.2.x, install [1.1.0](https://www.npmjs.com/package/dsh-window-size/v/1.1.0) instead.
+> Requirements: DSH Desktop **0.3.0-rc.2 through 0.4.x** (`engines.dsh: >=0.3.0-rc.2 <0.5.0-0`, covering every 0.3 / 0.4 rc and stable). **Staying on an older DSH?** Keep [1.1.0](https://www.npmjs.com/package/dsh-window-size/v/1.1.0) on 0.2.x, or [1.2.0](https://www.npmjs.com/package/dsh-window-size/v/1.2.0) on 0.3.0-rc.2 ~ 0.3.x. See [Which version](#which-version).
 
 ## Features
 
@@ -28,7 +28,7 @@ DeepSeek Harness Desktop starts at **1280×820** every time and does not remembe
 
 ## Install
 
-Requires DSH Desktop (Electron shell) 0.3.0-rc.2 or later, on a runtime that satisfies `engines.dsh` (`^0.3.0-rc.2`). On DSH 0.2.x, install 1.1.0 instead (`dsh-window-size@1.1.0`). When the runtime version is not compatible, the host rejects the install before pnpm runs and points at the compatibility override.
+Requires DSH Desktop (Electron shell) 0.3.0-rc.2 through 0.4.x, on a runtime that satisfies `engines.dsh` (`>=0.3.0-rc.2 <0.5.0-0`). On DSH 0.2.x, install 1.1.0 instead (`dsh-window-size@1.1.0`). When the runtime version is not compatible, the host rejects the install before pnpm runs and points at the compatibility override.
 
 ### From npm (recommended)
 
@@ -37,7 +37,7 @@ The plugin is published on [npm](https://www.npmjs.com/package/dsh-window-size),
 1. Install it from a DSH session (omit the version to take the latest release):
 
    ```text
-   plugin_manager install_bundle dsh-window-size@1.2.0
+   plugin_manager install_bundle dsh-window-size@1.3.0
    ```
 
 2. **Quit and restart** DSH completely (including the tray process). A restart is required after the first install or any upgrade so the new Client module is loaded.
@@ -72,7 +72,7 @@ dsh plugin add dsh-window-size            # default profile; add --profile <name
 
 ## Usage
 
-1. After restarting, open **account menu (bottom-left) → Settings → 窗口大小 / Window Size** (in DSH 0.3 you can also use **Plugins → 窗口大小 / Window Size → Configure**).
+1. After restarting, open **account menu (bottom-left) → Settings → 窗口大小 / Window Size** (in DSH 0.3 / 0.4 you can also use **Plugins → 窗口大小 / Window Size → Configure**).
 2. Under **Startup mode**, choose **Fixed size** or **Memory**:
    - Fixed size: pick a preset or type a width and height, then click **保存并应用 / Save & apply**;
    - Memory: the next launch reuses the size from the last close; no size saving needed.
@@ -84,16 +84,34 @@ dsh plugin add dsh-window-size            # default profile; add --profile <name
 
 | Environment | Status |
 | --- | --- |
-| Windows 11 + DSH 0.3.0-rc.2 (Electron 44.11.5, 1920×1032 available area) | **1.2.0 verified on-device** (2026-12-15): settings & plugin-page entry points, Host injection, fixed/memory modes, position memory, tray close, cold restart, input validation, custom presets, reset |
+| Windows 11 + DSH 0.4.0-rc.1 (Electron 44.11.5, 1920×1032 available area) | **1.3.0 verified on-device** (2026-12-27): settings & plugin-page entry points, Host injection, fixed/memory modes, position memory, tray close, cold restart, input validation, custom presets, reset |
+| Windows 11 + DSH 0.3.0-rc.2 (Electron 44.11.5) | 1.2.0 verified on-device (2026-12-15); 1.3.0 runtime code is identical to 1.2.0 |
 | Windows 11 + DSH 0.2.1-rc.5 (Electron 44.7.0) | 1.1.0 verified on-device |
-| DSH 0.2.x | 1.2.0 is rejected by `engines.dsh`; use 1.1.0 |
+| DSH 0.2.x | 1.2.0 / 1.3.0 are rejected by `engines.dsh`; use 1.1.0 |
+| DSH 0.5.0+ (including alpha / rc) | 1.3.0 is rejected by `engines.dsh`; an adapted release follows once the contracts are checked |
 | macOS / Linux desktop | same Electron and DOM APIs; expected to work, not yet tested |
 | Web build | loads the plugin, but the panel is read-only and explains that the desktop app is required |
 
-- How 1.2.0 adapts: only `engines.dsh` and the docs changed; runtime code is identical to 1.1.0. Every surface used by the plugin was checked against the DSH 0.3.0-rc.2 upgrade guides: `webserver/index-inject`, desktop bridge protocol 1, `settings.section`, the locale service, React 19 module table, Loader entry validation, and theme variables.
+- How 1.3.0 adapts: only `engines.dsh` and the docs changed; runtime code is identical to 1.1.0 / 1.2.0. All 57 upgrade-guide items from 0.3.0-rc.2 to 0.4.0-rc.1 were checked one by one (`webserver/index-inject`, desktop bridge protocol 1, `settings.section`, the locale service, the module loader, Loader entry validation, theme variables, and the Cordis service-key / event-option / timer migrations); none breaks a surface this plugin uses. The relevant packages at 0.3.0-rc.5 (the current npm latest) were checked as well.
+- The 0.4 desktop shell collects the injection table once at startup and applies it asynchronously in the page; the plugin's "subscribe and push one row" approach works with both mechanisms, so no change was needed.
 - No dependency on other plugins and no changes to the DSH installation.
 - Multiple displays: positions and size limits are evaluated against the screen the window is on (normally the primary at boot); a position saved on a secondary display may fall back to centered.
 - Known limit: the very first frame of a cold start can still briefly show the app default size (the shell shows the window at page `load`); removing that entirely would require changing the Electron shell.
+
+## Which version
+
+**Not upgrading DSH? Pick the plugin version for your current DSH; every version stays on npm:**
+
+| Your DSH Desktop | Recommended plugin | Install command |
+| --- | --- | --- |
+| 0.4.x (incl. 0.4.0-alpha / rc, e.g. 0.4.0-rc.1) | **1.3.0** (latest) | `plugin_manager install_bundle dsh-window-size@1.3.0` |
+| 0.3.0-rc.2 ~ 0.3.x (e.g. 0.3.0-rc.5) | **1.3.0**; 1.2.0 keeps working if you prefer not to touch the plugin | `plugin_manager install_bundle dsh-window-size@1.2.0` |
+| 0.2.x (e.g. 0.2.1-rc.5 ~ 0.2.9) | **1.1.0** (1.2.0+ is rejected by the host) | `plugin_manager install_bundle dsh-window-size@1.1.0` |
+| 0.1.x | no adapted version | — |
+
+- All three versions behave identically at runtime (same features since 1.1.0); they differ only in the `engines.dsh` compatibility range. Staying on an older version loses no functionality.
+- The host checks `engines.dsh` before installing: a mismatch is refused up front with a clear message, so you never end up with a plugin that cannot run.
+- 0.5.0+ (including prereleases) is refused by 1.3.0 until the upgrade guides are checked; an adapted release will follow.
 
 ## FAQ
 
@@ -174,13 +192,13 @@ npm run validate
 To release: set `package.json` and `CHANGELOG.md` to the same version, commit, then push the tag:
 
 ```bash
-git tag v1.2.0
-git push origin v1.2.0
+git tag v1.3.0
+git push origin v1.3.0
 ```
 
 ## Version
 
-See [CHANGELOG.md](CHANGELOG.md). Current version: **1.2.0**.
+See [CHANGELOG.md](CHANGELOG.md). Current version: **1.3.0**.
 
 ## License
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0 — 2026-12-27
+
+适配 DeepSeek Harness 0.4.0-rc.1（兼容范围覆盖 0.3.0-rc.2 起的整个 0.3 / 0.4 系列）。
+
+- `engines.dsh` 从 `^0.3.0-rc.2` 改为 `>=0.3.0-rc.2 <0.5.0-0`：接受 0.3.0-rc.2 ~ 0.3.x 与 0.4.0 全部预发布/正式版（含当前 latest 0.3.0-rc.5 与 next 0.4.0-rc.1）；0.2.x 与 0.5.0 起的预发布仍被拒绝。上界用 `<0.5.0-0` 而不是 `<0.5.0`，因为宿主按 `includePrerelease` 匹配，`<0.5.0` 会连 0.5.0-alpha/rc 一起放行。
+- 运行时代码与 1.1.0 / 1.2.0 完全一致，零改动。已按 0.4.0-rc.1 随附升级指南逐条核对 0.3.0-rc.2 → 0.3.0-rc.3 → 0.3.0-rc.4 → 0.4.0-alpha.1 → alpha.2 → alpha.3 的全部 57 项变更：插件用到的接口无一被破坏。
+  - `webserver/index-inject` 事件与 `{ kind: "script", placement: "body", text }` 注入行原样保留。0.4 桌面壳改为启动时一次性收集注入表（`collectIndexInjections`）、页面引导器异步执行注入行；插件「订阅事件、往表里推一行」的写法对服务端渲染与桌面异步执行两种机制都兼容，无需改动。
+  - 桌面桥 `dshDesktop.protocolVersion` 仍为 `1`；壳仍以 1280×820 创建窗口、最小 520×600（Electron 44.11.5），`resizeTo`/`moveTo` 序列、边框兜底与托盘关闭行为不变（0.3.0-rc.2 与 0.4.0-rc.1 的 main/preload 逐行比对确认）。
+  - Client 侧 `window.__ModuleLoader__.load` 惰性 CJS 工厂、`inject: ["slots", "locale"]`、`ctx.locale.register/bind`、`settings.section`（id/order/label/locale）契约不变；设置页仍同时出现在「设置」与「插件 → 配置」。
+  - Cordis 0.4 的服务键 `:` 迁移、`ctx.on()` 布尔第三参移除、`std:timer` 迁移均不影响本插件（未使用关联服务键、未传布尔第三参、只用浏览器原生定时器）。
+  - 面板使用的 9 个 `--dsw-alias-*` 主题变量在 0.4.0-rc.1 与 0.3.0-rc.5 的 design-platform.css 中全部存在；Loader 入口校验规则不变。
+- 真机实测（Windows 11 + DSH 0.4.0-rc.1 + Electron 44.11.5）：见 README 兼容性表。
+- README 中英双语重写版本矩阵：明确「不想升级 DSH 的用户该用哪个插件版本」（0.2.x → 1.1.0；0.3.0-rc.2 ~ 0.3.x → 1.2.0 或 1.3.0；0.4.x → 1.3.0）。
+
 ## 1.2.0 — 2026-12-14
 
 适配 DeepSeek Harness 0.3.0-rc.2。
