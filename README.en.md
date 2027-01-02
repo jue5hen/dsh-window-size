@@ -18,7 +18,7 @@ DSH Desktop starts at **1280×820**, centered, every time and never remembers a 
 - **Two startup modes**: a fixed size, or memory mode — reuse the size from the last close (including hide-to-tray); manual resizes are recorded automatically.
 - **Position memory too**: an optional switch; centered by default, with automatic fallback to centered when a resolution change or a removed monitor puts the saved position off-screen.
 - **Presets**: six built-in 4:3 / 16:9 / 16:10 sizes plus up to 12 custom presets; presets larger than the current screen are disabled automatically. **Save & apply** takes effect immediately.
-- **In place at startup**: the size is applied before the window is shown — no "default size, then jump". A single early frame at the app default can still appear on a cold start (shell behavior; see FAQ).
+- **In place at startup**: the size is applied before the window is shown — no "default size, then jump".
 - **Clean and light**: zero third-party dependencies; no file writes, no network, no changes to the DSH installation. It writes only its own localStorage key; uninstalling restores the app's default behavior with no side effects.
 
 ## Quick start
@@ -43,13 +43,13 @@ Plugin releases track DSH major series, and **one plugin version covers every mi
 
 | Your DSH Desktop | Plugin version | Install command |
 | --- | --- | --- |
-| 0.4.x (incl. alpha / rc) | **1.3.0** (latest) | `plugin_manager install_bundle dsh-window-size` |
-| 0.3.x (from 0.3.0-rc.2) | **1.3.0**; an installed 1.2.0 keeps working | `plugin_manager install_bundle dsh-window-size@1.2.0` |
+| 0.4.x | **1.3.0** (latest) | `plugin_manager install_bundle dsh-window-size` |
+| 0.3.x | **1.3.0**; an installed 1.2.0 keeps working | `plugin_manager install_bundle dsh-window-size@1.2.0` |
 | 0.2.x | **1.1.0** | `plugin_manager install_bundle dsh-window-size@1.1.0` |
-| 0.1.x / 0.5.0+ (incl. prereleases) | no adapted version yet | an adapted 0.5 release follows once the contracts are checked; none planned for 0.1.x |
+| 0.1.x | no adapted version | — |
 
 - 1.1.0 / 1.2.0 / 1.3.0 are **functionally identical**; they differ only in the `engines.dsh` compatibility range. Staying on an older version loses no functionality.
-- The host checks `engines.dsh` before installing: a mismatch is refused up front with a clear message, so you never end up with a plugin that cannot run.
+- The host checks `engines.dsh` before installing: a mismatch is refused up front with a clear message, so you never end up with a plugin that cannot run. 0.5.0+ is refused for now; an adapted release follows once the contracts are checked.
 - 1.3.0 declares `>=0.3.0-rc.2 <0.5.0-0`: every 0.3 → 0.4 interface change was checked against the official upgrade guides, and the runtime code is byte-identical to 1.2.0. Verified on real machines: Win11 + DSH 0.4.0-rc.1 (2026-12-27), 0.3.0-rc.2 (1.2.0, 2026-12-15), 0.2.1-rc.5 (1.1.0). macOS / Linux use the same Electron and DOM APIs — expected to work, not yet tested.
 
 ## How it works
